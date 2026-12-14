@@ -1,0 +1,18 @@
+# Protecciones de cadena de suministro (pnpm 12).
+# Ver PLAN.md, sección "Seguridad de dependencias".
+
+# Cuarentena: no instalar versiones publicadas hace menos de 3 días.
+# La mayoría de paquetes comprometidos se detectan y retiran en ese lapso.
+minimumReleaseAge: 4320
+
+# Rechazar una versión si perdió la prueba de procedencia (provenance)
+# que tenían las anteriores: señal típica de una cuenta robada.
+trustPolicy: no-downgrade
+
+# Las subdependencias solo pueden venir del registro, no de git ni URLs.
+blockExoticSubdeps: true
+
+# Ningún paquete ejecuta scripts de instalación (postinstall, etc.)
+# salvo los que se aprueben aquí de forma explícita.
+strictDepBuilds: true
+allowBuilds: {}
